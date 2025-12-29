@@ -1,0 +1,96 @@
+:root {
+    --primary: #001A33;    /* Bleu Nuit CERCHIM */
+    --accent: #D4AF37;     /* Or CERCHIM */
+    --yt-red: #FF0000;
+    --bg-main: #f9f9f9;
+    --white: #ffffff;
+    --text-main: #0f0f0f;
+    --text-gray: #606060;
+    --sidebar-w: 240px;
+    --sidebar-c: 72px;
+}
+
+/* Reset & Base */
+body { margin: 0; padding-top: 56px; background: var(--bg-main); font-family: "Roboto", sans-serif; transition: 0.3s; }
+
+/* Navbar (Masthead) */
+.masthead {
+    position: fixed; top: 0; width: 100%; height: 56px;
+    background: var(--white); border-bottom: 1px solid #e5e5e5;
+    display: flex; align-items: center; padding: 0 16px; z-index: 2000;
+    justify-content: space-between;
+}
+.logo-text { font-weight: bold; color: var(--primary); font-size: 1.2rem; margin-left: 10px; }
+
+/* Sidebar YouTube Style */
+.sidebar {
+    position: fixed; left: 0; top: 56px; width: var(--sidebar-w);
+    height: 100vh; background: var(--white); transition: 0.3s; 
+    z-index: 1000; overflow-x: hidden; padding-top: 10px;
+}
+.sidebar.collapsed { width: var(--sidebar-c); }
+.sidebar.collapsed span:not(.material-icons) { display: none; }
+
+.nav-item {
+    display: flex; align-items: center; padding: 12px 24px;
+    color: var(--text-main); text-decoration: none; transition: 0.2s;
+}
+.nav-item:hover { background: #f2f2f2; }
+.nav-item .material-icons { margin-right: 24px; color: var(--text-main); }
+.sidebar.collapsed .material-icons { margin-right: 0; }
+
+/* Contenu Principal */
+.main-content { margin-left: var(--sidebar-w); padding: 24px; transition: 0.3s; }
+.main-content.expanded { margin-left: var(--sidebar-c); }
+
+/* Grille de Vidéos / Posts */
+.video-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+.video-card { cursor: pointer; margin-bottom: 20px; }
+.thumbnail { 
+    width: 100%; aspect-ratio: 16/9; border-radius: 12px; 
+    object-fit: cover; background: #ddd; 
+}
+.video-info { display: flex; margin-top: 12px; gap: 12px; }
+.channel-icon { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.video-title { font-size: 16px; font-weight: 600; color: var(--text-main); margin: 0; }
+.video-stats { font-size: 14px; color: var(--text-gray); margin: 0; }
+
+/* Pages de Formulaires (Login/Register) */
+.form-container-centered {
+    max-width: 450px; margin: 50px auto; background: var(--white);
+    padding: 40px; border-radius: 8px; border: 1px solid #dadce0;
+}
+.auth-form input, .auth-form select {
+    border-radius: 4px; padding: 12px; border: 1px solid #ddd;
+}
+
+/* About & Contact Cards */
+.info-card {
+    background: var(--white); border-radius: 12px; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; padding: 20px;
+}
+.member-pic {
+    width: 120px; height: 120px; border-radius: 50%; 
+    object-fit: cover; margin-bottom: 15px; border: 3px solid var(--accent);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative; border-radius: 15px; overflow: hidden;
+    background: linear-gradient(rgba(0,26,51,0.8), rgba(0,26,51,0.8)), url('/statics/images/bg-chimie.jpg');
+    background-size: cover; background-position: center;
+}
+
+/* Boutons */
+.btn-primary { background-color: var(--primary); border: none; border-radius: 20px; padding: 10px 25px; }
+.btn-primary:hover { background-color: #002a52; color: var(--accent); }
+.fab-btn {
+    position: fixed; bottom: 30px; right: 30px; 
+    width: 56px; height: 56px; border-radius: 16px;
+    background: var(--primary); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none;
+}

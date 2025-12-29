@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact & Administration{% endblock %}
+
+{% block content %}
+<div class="container-fluid list-container">
+    <h1 class="mb-4">Contact & Administration du CERCHIM</h1>
+    
+    <div class="info-card p-4 mb-4">
+        <h2 class="mb-3">Historique du Cercle</h2>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <p class="fw-bold">Date de Fondation :</p>
+                <p><strong>1991</strong></p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <p class="fw-bold">Année de Prise de Pouvoir de l'Administration Actuelle :</p>
+                <p><strong>Novembre 2025</strong></p>
+            </div>
+        </div>
+    </div>
+    
+    <h2 class="mb-4">Dirigeants Actuels (Mandat 2025)</h2>
+    
+    <div class="row">
+        
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 p-3 bg-card shadow-sm">
+                <div class="card-body text-center">
+                    <span class="material-icons text-primary mb-3" style="font-size: 48px;">star</span>
+                    <h3 class="card-title text-light">Président</h3>
+                    <h4 class="text-light mb-3">Aaron FEZA MASUDI</h4>
+                    
+                    <p class="text-secondary small">aaronmasudi129@gmail.com</p>
+                    
+                    <hr>
+                    <div class="d-flex justify-content-around">
+                        <a href="https://wa.me/+243976636847?text=Bonjour%20Aaron%20FEZA%20MASUDI%2C%20je%20vous%20contacte%20concernant%20le%20CERCHIM." 
+                           target="_blank" 
+                           class="btn btn-sm btn-success me-2">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                        
+                        <a href="mailto:aaronmasudi129@gmail.com?subject=Contact%20President%20CERCHIM" 
+                           class="btn btn-sm btn-info">
+                            <i class="bi bi-envelope-fill"></i> Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 p-3 bg-card shadow-sm">
+                <div class="card-body text-center">
+                    <span class="material-icons text-primary mb-3" style="font-size: 48px;">description</span>
+                    <h3 class="card-title text-light">Secrétaire</h3>
+                    <h4 class="text-light mb-3">Dieudonnée KASANDA</h4>
+                    
+                    <p class="text-secondary small">dieudonnee.kasanda@example.com</p>
+                    
+                    <hr>
+                    <div class="d-flex justify-content-around">
+                        <a href="https://wa.me/+243976636847?text=Bonjour%20Dieudonn%C3%A9e%20KASANDA%2C%20je%20vous%20contacte%20concernant%20le%20CERCHIM." 
+                           target="_blank" 
+                           class="btn btn-sm btn-success me-2">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                        
+                        <a href="mailto:dieudonnee.kasanda@example.com?subject=Contact%20Secretaire%20CERCHIM" 
+                           class="btn btn-sm btn-info">
+                            <i class="bi bi-envelope-fill"></i> Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

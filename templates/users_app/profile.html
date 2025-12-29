@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="yt-profile-container">
+    <div class="yt-banner {% if user.is_dirigeant %}bg-dark-blue{% endif %}" id="profile-banner">
+        <div class="banner-overlay"></div>
+    </div>
+
+    <div class="yt-profile-header">
+        <div class="yt-profile-left">
+            <div class="yt-avatar-wrapper shadow-lg">
+                {% if user.photo %}
+                    <img src="{{ user.photo.url }}" alt="{{ user.username }}" class="yt-main-avatar">
+                {% else %}
+                    <img src="{% static 'img/default-avatar.png' %}" class="yt-main-avatar">
+                {% endif %}
+                <div class="online-indicator"></div>
+            </div>
+            
+            <div class="yt-user-details">
+                <h1 class="yt-full-name animate-slide-up">{{ user.last_name|upper }} {{ user.postnom|upper }}</h1>
+                <p class="yt-sub-info animate-slide-up">{{ user.first_name|capfirst }}</p>
+                
+                <div class="yt-meta animate-fade-in">
+                    <p class="mb-1"><span class="text-muted small">MATRICULE :</span> <strong class="text-primary">{{ user.matricule }}</strong></p>
+                    <p class="mb-2"><span class="text-muted small">PROMOTION :</span> <strong>{{ user.promotion }}</strong></p>
+                </div>
+                
+                {% if user.is_dirigeant %}
+                    <div class="badge-dirigeant-yt">
+                        <i class="material-icons align-middle fs-6">stars</i> DIRIGEANT CERCHIM
+                    </div>
+                {% else %}
+                    <div class="badge-membre-yt">
+                        <i class="material-icons align-middle fs-6">verified</i> MEMBRE ACTIF
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="yt-profile-right d-none d-md-block">
+            <div class="yt-qr-container shadow-sm">
+                {% if user.member_card %}
+                    <div class="qr-success-icon">
+                        <i class="material-icons text-success animate-bounce">qr_code_2</i>
+                    </div>
+                    <p class="qr-text text-success fw-bold">CARTE ACTIVE</p>
+                {% else %}
+                    <i class="material-icons text-muted animate-spin-slow">sync</i>
+                    <p class="qr-text">GÉNÉRATION...</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <hr class="yt-divider">
+
+    <div class="yt-content-section px-3 px-md-5 pb-5">
+        <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+            <div class="text-center text-md-start">
+                <h3 class="fw-bold m-0 section-title">Identité Numérique</h3>
+                <p class="text-muted small">Votre carte officielle du Cercle des Chimistes</p>
+            </div>
+            {% if user.member_card %}
+                <span class="badge bg-success-soft text-success px-3 py-2 rounded-pill mt-2 mt-md-0">
+                    <i class="material-icons align-middle fs-6">check_circle</i> Certifié
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="yt-card-preview-container text-center">
+            {% if user.member_card %}
+                <div class="card-display-wrapper animate-float">
+                    <div class="card-display shadow-2xl {% if user.is_dirigeant %}card-dirigeant{% else %}card-membre{% endif %}">
+                        <div class="card-inner-content">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="card-logo-text">CERCHIM <br><small>UNIKIN</small></div>
+                                <div class="card-chip"></div>
+                            </div>
+                            <div class="card-user-info text-start mt-4">
+                                <div class="card-label">NOM COMPLET</div>
+                                <div class="card-value">{{ user.last_name|upper }} {{ user.first_name }}</div>
+                                <div class="mt-3">
+                                    <div class="card-label">IDENTIFIANT UNIQUE</div>
+                                    <div class="card-value-small">{{ user.matricule }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5">
+                    <a href="{% url 'users_app:telecharger_carte' %}" class="btn-download-yt shadow-lg">
+                        <i class="material-icons">cloud_download</i>
+                        <span>TÉLÉCHARGER LE PDF OFFICIEL</span>
+                    </a>
+                </div>
+            {% else %}
+                <div class="loading-card-state border p-5">
+                    <div class="loader-circle mb-4">
+                        <div class="inner-circle"></div>
+                    </div>
+                    <h5 class="fw-bold animate-pulse">Traitement de votre dossier...</h5>
+                    <p class="text-muted mb-4">Nous générons votre carte HD personnalisée.</p>
+                    <button class="btn btn-outline-primary rounded-pill px-4" onclick="location.reload();">
+                        <i class="material-icons align-middle fs-6">refresh</i> Forcer la mise à jour
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+/* --- VARIABLES & BASE --- */
+:root {
+    --primary-blue: #001F3F;
+    --gold: #FFD700;
+    --success-bg: #e8f5e9;
+    --yt-gray: #f9f9f9;
+}
+
+.bg-dark-blue { background: linear-gradient(135deg, #001F3F 0%, #000b1a 100%) !important; }
+
+/* --- CONTENEUR --- */
+.yt-profile-container { 
+    max-width: 1000px; 
+    margin: 20px auto; 
+    background: white; 
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.yt-banner { height: 200px; background: #e0e0e0; position: relative; }
+.banner-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.05); }
+
+/* --- HEADER --- */
+.yt-profile-header { display: flex; justify-content: space-between; padding: 0 40px; margin-top: -80px; align-items: flex-end; position: relative; z-index: 10; }
+.yt-profile-left { display: flex; align-items: flex-end; gap: 30px; }
+
+.yt-main-avatar { 
+    width: 170px; height: 170px; 
+    border-radius: 50%; border: 7px solid white; 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+    object-fit: cover; background: white; 
+}
+
+.online-indicator {
+    position: absolute; bottom: 15px; right: 15px;
+    width: 25px; height: 25px; background: #4CAF50;
+    border: 4px solid white; border-radius: 50%;
+}
+
+.yt-full-name { font-size: 32px; font-weight: 900; color: #0f0f0f; margin: 0; }
+.yt-sub-info { font-size: 20px; color: #606060; margin-bottom: 8px; }
+
+/* --- BADGES --- */
+.badge-dirigeant-yt { background: var(--gold); color: #001f3f; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; }
+.badge-membre-yt { background: var(--primary-blue); color: white; padding: 8px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; }
+
+/* --- QR CODE --- */
+.yt-qr-container { text-align: center; background: #fff; padding: 15px; border-radius: 18px; border: 1px solid #eee; }
+.qr-text { font-size: 11px; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* --- CARTE DESIGN --- */
+.card-display-wrapper { perspective: 1000px; margin: 0 auto; display: inline-block; }
+.card-display {
+    width: 100%; max-width: 450px; height: 260px;
+    border-radius: 20px; padding: 30px;
+    position: relative; transition: transform 0.6s;
+    color: white; overflow: hidden;
+}
+.card-dirigeant { background: linear-gradient(135deg, #001F3F 0%, #003366 100%); border: 2px solid var(--gold); }
+.card-membre { background: linear-gradient(135deg, #ffffff 0%, #f1f1f1 100%); color: #001f3f; border: 1px solid #ddd; }
+
+.card-logo-text { font-weight: 900; letter-spacing: 2px; line-height: 1; }
+.card-chip { width: 50px; height: 40px; background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%); border-radius: 8px; opacity: 0.8; }
+.card-label { font-size: 10px; opacity: 0.7; letter-spacing: 2px; }
+.card-value { font-size: 22px; font-weight: 700; text-transform: uppercase; }
+.card-value-small { font-family: 'Courier New', Courier, monospace; font-size: 18px; font-weight: bold; }
+
+/* --- BOUTON TÉLÉCHARGEMENT --- */
+.btn-download-yt {
+    display: inline-flex; align-items: center; gap: 15px;
+    background: #cc0000; color: white; text-decoration: none;
+    padding: 18px 40px; border-radius: 50px;
+    font-weight: 800; font-size: 16px; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn-download-yt:hover { background: #ff0000; transform: scale(1.05) translateY(-3px); color: white; }
+
+/* --- ANIMATIONS --- */
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes float { 0% { transform: rotateY(0deg) translateY(0); } 50% { transform: rotateY(5deg) translateY(-10px); } 100% { transform: rotateY(0deg) translateY(0); } }
+.animate-slide-up { animation: slideUp 0.8s ease forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-bounce { animation: bounce 2s infinite; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .yt-profile-header { flex-direction: column; align-items: center; text-align: center; margin-top: -100px; padding: 0 20px; }
+    .yt-profile-left { flex-direction: column; align-items: center; gap: 15px; }
+    .yt-main-avatar { width: 140px; height: 140px; }
+    .yt-full-name { font-size: 24px; }
+    .yt-divider { margin: 30px 20px; }
+    .btn-download-yt { width: 100%; justify-content: center; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("Système CERCHIM Profil Actif");
+
+    // 1. Rafraîchissement automatique intelligent si la carte n'est pas prête
+    {% if not user.member_card %}
+    setTimeout(function() {
+        // On ne rafraîchit que si la page est au premier plan
+        if (!document.hidden) {
+            window.location.reload();
+        }
+    }, 15000); // 15 secondes
+    {% endif %}
+
+    // 2. Animation au survol de la carte
+    const card = document.querySelector('.card-display');
+    if(card) {
+        card.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    }
+});
+</script>
+{% endblock %}

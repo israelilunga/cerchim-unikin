@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; }
+        .card-container {
+            width: 500px; height: 300px; padding: 20px;
+            background-color: #001A33; color: white;
+            border: 5px solid #D4AF37; position: relative;
+        }
+        .header { text-align: center; border-bottom: 2px solid #D4AF37; margin-bottom: 20px; padding-bottom: 10px; }
+        .title { font-size: 20px; font-weight: bold; text-transform: uppercase; color: #D4AF37; }
+        .content { display: flex; flex-direction: row; }
+        .photo-box { width: 100px; height: 120px; border: 2px solid white; float: left; margin-right: 20px; }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .info { float: left; font-size: 14px; line-height: 1.6; }
+        .footer { position: absolute; bottom: 20px; width: 100%; text-align: center; font-size: 12px; color: #ccc; }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="header">
+            <div class="title">CERCHIM - UNIKIN</div>
+            <span>Carte de Membre Officielle</span>
+        </div>
+        <div class="content">
+            <div class="photo-box">
+                <img src="file://{{ p.photo.path }}">
+            </div>
+            <div class="info">
+                <strong>Nom :</strong> {{ u.last_name }}<br>
+                <strong>Prénom :</strong> {{ u.first_name }}<br>
+                <strong>Matricule :</strong> {{ u.username }}<br>
+                <strong>Promotion :</strong> {{ p.promotion }}<br>
+                <strong>Statut :</strong> {% if p.is_leader %}Dirigeant{% else %}Membre{% endif %}<br>
+            </div>
+        </div>
+        <div class="footer">
+            Valide pour l'année académique 2024-2025
+        </div>
+    </div>
+</body>
+</html>

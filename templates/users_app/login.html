@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Authentification - CERCHIM{% endblock %}
+
+{% block content %}
+<div class="main-content d-flex flex-column align-items-center justify-content-center" style="min-height: 90vh; padding: 20px;">
+    
+    <div class="auth-toggle-buttons mb-4 w-100" style="max-width: 450px; display: flex; gap: 10px;">
+        <button id="btn-login-side" class="btn btn-primary w-100 fw-bold shadow-sm" onclick="flip('front')">Connexion</button>
+        <button id="btn-register-side" class="btn btn-outline-primary w-100 fw-bold" onclick="flip('back')">S'inscrire</button>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-card-inner" id="card-inner">
+            
+            <div class="auth-face front">
+                <div class="text-center mb-4">
+                    <img src="{% static 'images/logo.png' %}" width="60" class="mb-2">
+                    <h3 class="fw-bold text-primary">Connexion</h3>
+                </div>
+                
+                <form method="post" action="{% url 'users_app:login' %}">
+                    {% csrf_token %}
+                    <div class="mb-3 text-start">
+                        <label class="xs-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" placeholder="Votre pseudo ou matricule" required>
+                    </div>
+                    <div class="mb-4 text-start">
+                        <label class="xs-label">Mot de passe</label>
+                        <input type="password" name="password" class="form-control" placeholder="********" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow">Se connecter</button>
+                </form>
+
+                <div class="text-center mt-5">
+                    <button class="btn btn-link btn-sm text-decoration-none fw-bold" onclick="flip('back')">Créer un compte</button>
+                </div>
+            </div>
+
+            <div class="auth-face back">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fw-bold text-primary m-0">Inscription</h3>
+                    <button class="btn btn-sm btn-light rounded-circle" onclick="flip('front')"><i class="material-icons">close</i></button>
+                </div>
+
+                <form method="post" action="{% url 'users_app:register' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row g-2 mb-2">
+                        <div class="col-4 text-start"><label class="xs-label">Nom</label>{{ form.last_name }}</div>
+                        <div class="col-4 text-start"><label class="xs-label">Postnom</label>{{ form.postnom }}</div>
+                        <div class="col-4 text-start">
+                            <label class="xs-label">Prénom</label>
+                            <input type="text" name="first_name" id="id_first_name" class="form-control" placeholder="Prénom" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-2 text-start position-relative">
+                        <label class="xs-label">Nom d'utilisateur (Auto-généré)</label>
+                        <input type="text" name="username" id="id_username" class="form-control bg-light" readonly>
+                        <div id="ai-hint" class="text-primary mt-1" style="font-size: 10px; display: none; font-weight: bold;">
+                             Suggestion magique active...
+                        </div>
+                    </div>
+
+                    <div class="mb-2 text-start"><label class="xs-label">Email</label>{{ form.email }}</div>
+
+                    <div class="row g-2 mb-2 text-start">
+                        <div class="col-7"><label class="xs-label">Naissance</label>{{ form.date_naissance }}</div>
+                        <div class="col-5"><label class="xs-label">Sexe</label>{{ form.sexe }}</div>
+                    </div>
+
+                    <div class="row g-2 mb-2 text-start">
+                        <div class="col-6"><label class="xs-label">Promotion</label>{{ form.promotion }}</div>
+                        <div class="col-6"><label class="xs-label">Photo</label>{{ form.photo }}</div>
+                    </div>
+
+                    <div class="form-check form-switch mb-2 mt-3 text-start">
+                        <input class="form-check-input" type="checkbox" id="isD" name="is_dirigeant" onchange="toggleAdmin()">
+                        <label class="form-check-label fw-bold small" for="isD">Je suis un dirigeant</label>
+                    </div>
+
+                    <div id="admin-sec" class="bg-light p-3 rounded mb-3 border-start border-primary border-4 text-start" style="display:none;">
+                        <select name="type_dirigeant" class="form-select form-select-sm mb-2">
+                            <option value="PRESIDENT">Président</option>
+                            <option value="SECRETAIRE">Secrétaire</option>
+                        </select>
+                        <input type="password" name="admin_password" class="form-control form-control-sm" placeholder="Code secret">
+                    </div>
+
+                    <div class="row g-2 mb-3 text-start">
+                        <div class="col-6"><label class="xs-label">Mot de passe</label>{{ form.password1 }}</div>
+                        <div class="col-6"><label class="xs-label">Confirmation</label>{{ form.password2 }}</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-container { perspective: 1500px; width: 450px; height: 750px; }
+.auth-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+.auth-card-inner.flipped { transform: rotateY(180deg); }
+.auth-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; background: white; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); overflow-y: auto; }
+.back { transform: rotateY(180deg); }
+.xs-label { font-size: 10px; font-weight: 800; color: #aaa; text-transform: uppercase; display: block; }
+.ai-glow { animation: glow-blue 1s ease-in-out; border-color: #007bff !important; }
+@keyframes glow-blue { 0% { box-shadow: 0 0 0px #007bff; } 50% { box-shadow: 0 0 15px #007bff; } 100% { box-shadow: 0 0 0px #007bff; } }
+</style>
+
+<script>
+// --- LOGIQUE CORE ---
+let canGenerate = false;
+
+function generateMagicUsername() {
+    const prenomInput = document.getElementById('id_first_name');
+    const usernameField = document.getElementById('id_username');
+    const aiHint = document.getElementById('ai-hint');
+
+    // Récupérer la valeur du prénom
+    let prenomValue = prenomInput.value.trim().toLowerCase();
+    let base = prenomValue !== "" ? prenomValue : "membre";
+    
+    // Générer un nombre aléatoire
+    let randomNum = Math.floor(Math.random() * 9999);
+    
+    // Remplir le champ
+    usernameField.value = base + randomNum;
+    
+    // Effets visuels
+    aiHint.style.display = "block";
+    usernameField.classList.add('ai-glow');
+    setTimeout(() => usernameField.classList.remove('ai-glow'), 1000);
+}
+
+// 1. Démarrage du système après 10 secondes pile
+setTimeout(() => {
+    canGenerate = true;
+    generateMagicUsername(); // Première génération
+}, 10000);
+
+// 2. Mise à jour toutes les 2 minutes
+setInterval(() => {
+    if (canGenerate) generateMagicUsername();
+}, 120000);
+
+// 3. ECOUTEUR : Si le prénom change ET que les 10s sont passées, on met à jour
+document.addEventListener('input', function(e) {
+    if (e.target.id === 'id_first_name' && canGenerate) {
+        generateMagicUsername();
+    }
+});
+
+// Fonctions UI
+function flip(side) {
+    const card = document.getElementById('card-inner');
+    if(side === 'back') card.classList.add('flipped');
+    else card.classList.remove('flipped');
+}
+
+function toggleAdmin() {
+    const check = document.getElementById('isD');
+    const sec = document.getElementById('admin-sec');
+    sec.style.display = check.checked ? 'block' : 'none';
+}
+</script>
+{% endblock %}

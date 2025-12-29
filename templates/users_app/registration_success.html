@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="main-content">
+    <div class="success-container">
+        <i class="material-icons text-success" style="font-size: 100px;">check_circle</i>
+        <h1 class="fw-bold">Compte Créé !</h1>
+        
+        <div class="p-4 bg-white shadow-sm rounded my-4" style="border: 2px solid var(--primary);">
+            <p class="mb-1 text-muted">Votre identifiant de connexion :</p>
+            <h2 class="fw-bold text-primary">{{ matricule }}</h2>
+        </div>
+
+        <a href="{{ pdf_url }}" class="btn btn-primary btn-lg px-5 py-3" download>
+            <i class="material-icons align-middle me-2">download</i>Télécharger ma Carte PDF
+        </a>
+
+        <div class="mt-4">
+            <a href="{% url 'users_app:login' %}" class="text-muted">Retour à la page de connexion</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,553 @@
+:root {
+    --primary: #001A33;
+    --accent: #D4AF37;
+    --bg-main: #f9f9f9;
+    --white: #ffffff;
+    --text-main: #0f0f0f;
+    --text-gray: #606060;
+    --sidebar-w: 240px;
+    --sidebar-c: 72px;
+    --inline : #71e958
+}
+
+/* --- AUTHENTIFICATION 3D --- */
+
+/* Fond spécial pour la page de connexion */
+.bg-auth {
+    background: linear-gradient(135deg, #001A33 0%, #003366 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.auth-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-container { 
+    perspective: 1500px; 
+    width: 100%;
+    max-width: 450px; 
+    height: 650px; /* Hauteur ajustée pour le formulaire d'inscription */
+}
+
+.auth-card-inner { 
+    position: relative; 
+    width: 100%; 
+    height: 100%; 
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+    transform-style: preserve-3d; 
+}
+
+.auth-card-inner.flipped { transform: rotateY(180deg); }
+
+.auth-face { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    backface-visibility: hidden; 
+    border-radius: 20px; 
+    background: white; 
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    overflow-y: auto; /* Permet le défilement si le formulaire est long */
+}
+
+.auth-face.back { transform: rotateY(180deg); }
+
+/* Personnalisation des inputs dans la carte */
+.auth-face .form-control {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 5px;
+}
+
+/* --- STYLE PROFIL TYPE YOUTUBE --- */
+
+.yt-profile-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--white);
+    min-height: 100vh;
+}
+
+.yt-banner {
+    height: 180px;
+    background: linear-gradient(90deg, #001A33 0%, #003366 100%);
+    width: 100%;
+    border-radius: 0 0 15px 15px;
+}
+
+.yt-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 40px;
+    margin-top: -40px; /* Fait remonter la photo sur la bannière */
+}
+
+.yt-profile-left {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.yt-main-avatar {
+    width: 160px; /* Très gros profil */
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid var(--white);
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.yt-full-name {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.yt-sub-info {
+    font-size: 18px;
+    color: var(--text-gray);
+    margin-bottom: 10px;
+}
+
+.yt-meta {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Style du QR Code à droite */
+.yt-qr-container {
+    text-align: center;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+
+.yt-qr-code {
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+}
+
+.qr-text {
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--text-gray);
+    font-weight: bold;
+}
+
+.badge-dirigeant-yt {
+    background: var(--primary);
+    color: var(--accent);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.yt-divider {
+    margin: 30px 40px;
+    opacity: 0.1;
+}
+
+.yt-card-preview {
+    padding: 0 40px 40px;
+}
+
+.yt-card-preview img {
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.badge-dirigeant-yt {
+    background: #001A33; /* Bleu Nuit */
+    color: #D4AF37;      /* Or */
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-membre-yt {
+    background: #f0f0f0;
+    color: #606060;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.auth-container { perspective: 1200px; width: 100%; max-width: 450px; margin: 40px auto; }
+.auth-card-inner {
+    position: relative; width: 100%; min-height: 650px;
+    transition: transform 0.8s; transform-style: preserve-3d;
+}
+.auth-card-inner.flipped { transform: rotateY(180deg); }
+.auth-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; background: white;
+    padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.auth-face.back { transform: rotateY(180deg); }
+.btn-login { width: 100%; padding: 12px; background: #001A33; color: white; border: none; border-radius: 8px; }
+.auth-container { perspective: 1200px; width: 100%; max-width: 450px; margin: 40px auto; }
+.auth-card-inner {
+    position: relative; width: 100%; min-height: 650px;
+    transition: transform 0.8s; transform-style: preserve-3d;
+}
+.auth-card-inner.flipped { transform: rotateY(180deg); }
+.auth-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; background: white;
+    padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.auth-face.back { transform: rotateY(180deg); }
+.btn-login { width: 100%; padding: 12px; background: #001A33; color: white; border: none; border-radius: 8px; }
+/* Conteneur principal pour l'effet 3D */
+.auth-container {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.auth-card-inner {
+    position: relative;
+    width: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+/* Classe déclenchée par le JS pour retourner la carte */
+.auth-card-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.auth-face {
+    position: absolute;
+    width: 100%;
+    backface-visibility: hidden;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* La face Inscription est au dos */
+.auth-face.back {
+    transform: rotateY(180deg);
+    position: relative; /* Pour que le contenu s'affiche */
+}
+
+/* Ajustement de la hauteur automatique */
+.auth-container, .auth-card-inner { min-height: 500px; }
+
+/* STRUCTURE POUR LE STICKY FOOTER */
+html, body { height: 100%; margin: 0; }
+
+body {
+    display: flex;
+    flex-direction: column; /* Organise Header, Main et Footer verticalement */
+    padding-top: 56px;
+    background: var(--bg-main);
+    font-family: "Roboto", sans-serif;
+}
+
+/* NAVBAR */
+.masthead {
+    position: fixed; top: 0; width: 100%; height: 56px;
+    background: var(--white); border-bottom: 1px solid #e5e5e5;
+    display: flex; align-items: center; padding: 0 16px; z-index: 2000;
+    justify-content: space-between;
+}
+
+/* SIDEBAR */
+/* --- SIDEBAR STYLE YOUTUBE --- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 56px;
+    width: var(--sidebar-w);
+    height: calc(100vh - 56px);
+    background: var(--white);
+    z-index: 1050; /* Passe au-dessus du contenu */
+    transition: all 0.3s ease;
+    overflow-y: auto;
+    border-right: 1px solid #e5e5e5;
+}
+
+/* Style des items pour qu'ils soient beaux */
+.nav-item {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;    
+}
+
+/* PROFIL HEADER */
+.UserProfil img {
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+.UserProfil img:hover { border-color: var(--inline); transform: scale(1.05); }
+
+.nav-item:hover { background: #f2f2f2; }
+.nav-item i { margin-right: 24px; font-size: 24px; color: var(--text-main); }
+.nav-item.active { background: #f2f2f2; font-weight: 500; }
+.nav-item.active i { color: var(--primary); }
+
+/* --- COMPORTEMENT RESPONSIVE (MOBILE) --- */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%); /* Cachée par défaut sur mobile */
+    }
+    .sidebar.mobile-open {
+        transform: translateX(0); /* S'affiche par-dessus sur mobile */
+        box-shadow: 10px 0 15px rgba(0,0,0,0.1);
+    }
+    .main-content, footer {
+        margin-left: 0 !important; /* Le contenu ne bouge pas sur mobile */
+    }
+    
+    /* Overlay (fond sombre) quand la sidebar est ouverte sur mobile */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1040;
+        display: none;
+    }
+    .sidebar-overlay.active { display: block; }
+}
+
+/* --- COMPORTEMENT GRAND ÉCRAN --- */
+@media (min-width: 769px) {
+    .sidebar.collapsed { width: var(--sidebar-c); }
+    .sidebar.collapsed span:not(.material-icons) { display: none; }
+    .sidebar.collapsed .nav-item { padding: 12px; justify-content: center; }
+    .sidebar.collapsed .nav-item i { margin-right: 0; }
+    
+    .main-content.expanded, footer.expanded { margin-left: var(--sidebar-c); }
+}
+/*
+.sidebar {
+    position: fixed; left: 0; top: 56px; width: var(--sidebar-w);
+    height: 100vh; background: var(--white); transition: 0.3s; 
+    z-index: 1000; overflow-x: hidden; border-right: 1px solid #e5e5e5;
+}*/
+
+/* MAIN CONTENT & CENTRAGE */
+.main-content {
+    flex: 1 0 auto;
+    margin-left: var(--sidebar-w);
+    padding: 24px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrage horizontal de tout le contenu */
+}
+.main-content.expanded { margin-left: var(--sidebar-c); }
+
+/* TITRES */
+h1, h2, h3, .section-title {
+    text-align: center !important;
+    width: 100%;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* --- AJOUTS POUR LE SYSTÈME DE BASCULEMENT (LOGIQUE TABLES) --- */
+
+/* Conteneur pour espacer les boutons de choix en largeur */
+.auth-toggle-buttons {
+    display: flex;
+    gap: 20px; /* Espace entre les boutons */
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* Cache les panneaux par défaut */
+.auth-panel {
+    display: none;
+    width: 100%;
+}
+
+/* Affiche le panneau quand il est actif */
+.auth-panel.active {
+    display: block;
+    animation: fadeInScale 0.3s ease-in-out;
+}
+
+/* Animation de transition */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Centrage vertical/horizontal pour la page de succès */
+.success-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+}
+
+/* MESSAGE VIDE - ALIGNÉ JUSTE SOUS LE TITRE */
+.empty-message {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--text-gray);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.empty-message i { font-size: 80px; color: #ccc; margin-bottom: 10px; }
+
+
+/* CONTENU PRINCIPAL */
+.main-content {
+    flex: 1 0 auto; /* Force le main à prendre toute la place et pousser le footer */
+    margin-left: var(--sidebar-w);
+    padding: 24px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* CENTRE TOUT LE CONTENU HORIZONTALEMENT */
+}
+.main-content.expanded { margin-left: var(--sidebar-c); }
+
+/* CENTRAGE FORCÉ DES TITRES */
+
+h1, h2, h3, h4, h5, .section-title {
+    text-align: center !important;
+    width: 100%;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* GRILLE CENTRÉE */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;               
+    max-width: 1200px;         
+    margin: 0 auto;            
+}
+
+.video-card { width: 100%; cursor: pointer; text-align: left; }
+.thumbnail { width: 100%; aspect-ratio: 16/9; border-radius: 12px; object-fit: cover; }
+
+/* MESSAGE VIDE CENTRÉ */
+/* Centrage vertical et horizontal du contenu vide */
+.empty-message i { font-size: 80px;  margin-bottom: 10px; }
+
+.empty-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 40vh; /* Prend de la place pour rester au centre */
+    width: 100%;
+}
+
+/* Style spécifique pour la carte de connexion (Style Facebook/Google) */
+
+.auth-wrapper {
+    display: flex; justify-content: center; width: 100%; padding-top: 40px;
+}
+.auth-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    margin: auto; /* Centre la carte dans le parent */
+}
+
+.auth-card img {
+    margin-bottom: 20px;
+}
+
+.auth-card .btn-login {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.auth-card .link-register {
+    color: #1877f2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* FOOTER COLLÉ EN BAS */
+footer {
+    flex-shrink: 0; /* Empêche le footer de rétrécir */
+    background: var(--white);
+    border-top: 1px solid #e5e5e5;
+    padding: 40px 24px;
+    margin-left: var(--sidebar-w);
+    transition: 0.3s;
+}/* Décalage du footer quand la sidebar est réduite */
+footer {
+    flex-shrink: 0; background: var(--white); border-top: 1px solid #e5e5e5;
+    padding: 40px 24px; margin-left: var(--sidebar-w); transition: 0.3s;
+}
+
+footer.expanded {
+    margin-left: var(--sidebar-c);
+}
+
+/* Force le centrage de la grille de membres */
+.video-grid {
+    justify-items: center; /* Centre les cartes à l'intérieur des colonnes */
+    justify-content: center; /* Centre la grille elle-même */
+}
+
+
+.main-content.expanded + footer { margin-left: var(--sidebar-c); }
+
+/* HERO */
+.hero-section {
+    width: 100%;
+    background: linear-gradient(rgba(0,26,51,0.8), rgba(0,26,51,0.8)), url('/statics/assets/card_template.png');
+    background-size: cover; background-position: center;
+    color: white; padding: 60px 20px; border-radius: 15px; margin-bottom: 40px;
+    text-align: center;
+}
+.btn-login {
+    width: 100%; background-color: var(--primary); color: white;
+    font-weight: bold; padding: 12px; border-radius: 6px; border: none;
+    margin-bottom: 20px;
+}
+.btn-primary { background-color: var(--primary); color: var(--accent); border-radius: 20px; padding: 10px 25px; border: none; font-weight: bold;}

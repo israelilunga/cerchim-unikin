@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="header-box mb-5 text-center" data-aos="fade-down">
+        <h3 class="fw-bold display-6 text-primary">Membres Officiels</h3>
+        <p class="text-muted">Liste des membres vérifiés du CERCHIM</p>
+    </div>
+
+    <div class="row g-4 ">
+        {% for m in membres %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="member-card shadow-sm border-0">
+                <div class="promo-tag">{{ m.promotion }}</div>
+                
+                <div class="card-body p-4 text-center">
+                    <div class="avatar-container mb-3">
+                        {% if m.photo %}
+                            <img src="{{ m.photo.url }}" class="img-profile" alt="{{ m.first_name }}">
+                        {% else %}
+                            <img src="{% static 'img/default.png' %}" class="img-profile" alt="Défaut">
+                        {% endif %}
+                    </div>
+
+                    <h5 class="fw-bold mb-1 text-primary">{{ m.last_name|upper }}</h5>
+                    <p class="text-secondary small mb-3">{{ m.first_name }}</p>
+                    
+                    <div class="matricule-label small mb-4">
+                        <span class="text-muted">ID:</span> <span class="fw-bold">{{ m.matricule }}</span>
+                    </div>
+
+                    <a href="{% url 'users_app:profil' %}?ref={{ m.matricule }}" class="btn btn-primary rounded-pill w-100 shadow-sm btn-hover-animate">
+                        <span>Voir le profil</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="empty-state">
+                <i class="material-icons" style="font-size: 80px; color: #dee2e6;">person_search</i>
+                <h4 class="text-muted mt-3">Aucun membre inscrit pour l'instant</h4>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    /* Design des cartes */
+    .member-card {
+        background: white;
+        border-radius: 20px;
+        transition: all 0.4s ease;
+        position: relative;
+        animation: breathe 4s ease-in-out infinite; /* Effet de respiration */
+    }
+
+    .member-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,31,63,0.1) !important;
+    }
+
+    .img-profile {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #f0f4f8;
+    }
+
+    .promo-tag {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #eef2f7;
+        color: #001f3f;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .matricule-label {
+        background: #f8f9fa;
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    /* Animation de respiration douce */
+    @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.015); }
+    }
+
+    .btn-hover-animate {
+        transition: all 0.3s;
+    }
+    .btn-hover-animate:hover {
+        letter-spacing: 1px;
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}

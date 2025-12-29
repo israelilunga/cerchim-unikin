@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="header-box mb-5 text-center" data-aos="fade-down">
+        <h3 class="fw-bold display-6 text-warning">Corps des Dirigeants</h3>
+        <p class="text-muted">Administration et Direction du CERCHIM</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        {% for d in leader %}
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="leader-card shadow-sm border-0">
+                <div class="promo-tag">{{ d.promotion }}</div>
+                
+                <div class="card-body p-4 text-center">
+                    <div class="avatar-container mb-3">
+                        {% if d.photo %}
+                            <img src="{{ d.photo.url }}" class="img-leader" alt="{{ d.first_name }}">
+                        {% else %}
+                            <img src="{% static 'img/default-admin.png' %}" class="img-leader" alt="Admin">
+                        {% endif %}
+                    </div>
+
+                    <h5 class="fw-bold mb-1 text-dark">{{ d.last_name|upper }}</h5>
+                    <p class="text-secondary small mb-3">{{ d.first_name }}</p>
+                    
+                    <div class="matricule-label small mb-4">
+                        <span class="text-muted">ID:</span> <span class="fw-bold">{{ d.matricule }}</span>
+                    </div>
+
+                    <a href="{% url 'users_app:profil' %}?ref={{ d.matricule }}" class="btn btn-dark rounded-pill w-100 shadow-sm">
+                        Voir les responsabilités
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="material-icons" style="font-size: 80px; color: #eee;">admin_panel_settings</i>
+            <h4 class="text-muted mt-3">Aucun dirigeant n'est enregistré.</h4>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .gold-line { width: 80px; height: 4px; background: #ffc107; border-radius: 10px; }
+    
+    .leader-card {
+        background: #ffffff;
+        border-radius: 20px;
+        transition: all 0.4s ease;
+        position: relative;
+        border: 1px solid rgba(255, 193, 7, 0.2) !important;
+        animation: breathe-gold 5s ease-in-out infinite;
+    }
+
+    .leader-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 35px rgba(255, 193, 7, 0.2) !important;
+    }
+
+    .img-leader {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .leader-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffc107;
+        color: #000;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .extra-small { font-size: 12px; }
+
+    @keyframes breathe-gold {
+        0%, 100% { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        50% { box-shadow: 0 5px 25px rgba(255, 193, 7, 0.15); }
+    }
+</style>
+{% endblock %}
